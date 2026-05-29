@@ -2,32 +2,27 @@
 
 import { useState } from "react";
 import Script from "next/script";
-import { Calendar, ExternalLink, Clock, Video } from "lucide-react";
+import Link from "next/link";
+import { Calendar, Clock, Mail, Phone, Video } from "lucide-react";
 import { Button } from "@/components/ui";
 import { siteConfig, ctaConfig } from "@/lib/data";
+import { getCalendlyUrl } from "@/lib/site";
 
 const CALENDLY_SCRIPT = "https://assets.calendly.com/assets/external/widget.js";
 
-function getEmbedUrl(): string {
-  const fromEnv =
-    process.env.NEXT_PUBLIC_CALENDLY_EMBED_URL ??
-    process.env.NEXT_PUBLIC_CALENDLY_URL ??
-    "";
-  if (fromEnv) return fromEnv.replace(/\/$/, "");
-  return siteConfig.calendlyUrl.replace(/\/$/, "");
-}
-
 export function CalendlySection() {
-  const embedUrl = getEmbedUrl();
+  const embedUrl = getCalendlyUrl();
   const [scriptReady, setScriptReady] = useState(false);
 
   return (
     <section id="book-call" className="scroll-mt-28">
-      <Script
-        src={CALENDLY_SCRIPT}
-        strategy="lazyOnload"
-        onReady={() => setScriptReady(true)}
-      />
+      {embedUrl ? (
+        <Script
+          src={CALENDLY_SCRIPT}
+          strategy="lazyOnload"
+          onReady={() => setScriptReady(true)}
+        />
+      ) : null}
 
       <div className="gradient-border relative overflow-hidden rounded-2xl bg-surface/50">
         <div className="absolute inset-0 grid-bg opacity-20" />
@@ -48,7 +43,7 @@ export function CalendlySection() {
               {[
                 { icon: Clock, text: "30 min · No pressure" },
                 { icon: Video, text: "Video or phone" },
-                { icon: Calendar, text: "Pick your time" },
+                { icon: Calendar, text: embedUrl ? "Pick your time" : "We reply within one business day" },
               ].map(({ icon: Icon, text }) => (
                 <li key={text} className="flex items-center gap-3 text-sm text-foreground/85">
                   <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent/10">
@@ -60,10 +55,15 @@ export function CalendlySection() {
             </ul>
 
             <div className="mt-10 flex flex-col gap-3">
-              <Button href={embedUrl} size="lg" className="w-full touch-target" external>
-                Open scheduler
-                <ExternalLink size={16} />
-              </Button>
+              {embedUrl ? (
+                <Button href={embedUrl} size="lg" className="w-full touch-target" external>
+                  Open scheduler
+                </Button>
+              ) : (
+                <Button href="#contact-form" size="lg" className="w-full touch-target">
+                  Request a call
+                </Button>
+              )}
               <Button
                 href={ctaConfig.growthAudit.href}
                 variant="secondary"
@@ -76,31 +76,46 @@ export function CalendlySection() {
           </div>
 
           <div className="relative min-h-[420px] bg-background/40 p-4 md:min-h-[520px] md:p-6 lg:min-h-[640px]">
-            {scriptReady && embedUrl ? (
+            {embedUrl && scriptReady ? (
               <div
                 className="calendly-inline-widget h-full min-h-[380px] w-full overflow-hidden rounded-xl border border-border bg-surface/30 md:min-h-[480px] lg:min-h-[600px]"
                 data-url={`${embedUrl}?hide_gdpr_banner=1&background_color=050a18&text_color=f0f4ff&primary_color=00d2ff`}
               />
             ) : (
-              <div className="flex h-full min-h-[380px] flex-col items-center justify-center rounded-xl border border-dashed border-accent/25 bg-surface-light/20 p-6 text-center md:min-h-[480px] md:p-8">
+              <div className="flex h-full min-h-[380px] flex-col items-center justify-center rounded-xl border border-border bg-surface-light/20 p-6 text-center md:min-h-[480px] md:p-8">
                 <Calendar className="mb-4 h-12 w-12 text-accent/60" />
-                <p className="font-medium text-foreground">Calendly scheduler</p>
-                <p className="mt-2 max-w-sm text-sm text-muted">
-                  Set{" "}
-                  <code className="rounded bg-surface px-1.5 py-0.5 text-xs text-accent">
-                    NEXT_PUBLIC_CALENDLY_EMBED_URL
-                  </code>{" "}
-                  to load inline booking.
+                <p className="font-display text-xl font-bold text-foreground">
+                  {embedUrl ? "Loading scheduler…" : "Schedule via contact"}
                 </p>
-                <a
-                  href={embedUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="touch-target mt-6 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-gradient-to-r from-accent-dark to-accent px-6 text-sm font-semibold text-background"
-                >
-                  Book on Calendly
-                  <ExternalLink size={16} />
-                </a>
+                <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
+                  {embedUrl
+                    ? "Your booking calendar will appear here in a moment."
+                    : "Send the form or reach us directly — we’ll confirm a time that works for you."}
+                </p>
+                {!embedUrl ? (
+                  <div className="mt-8 flex w-full max-w-xs flex-col gap-3">
+                    <a
+                      href={`mailto:${siteConfig.email}`}
+                      className="touch-target inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-border bg-surface/60 px-6 text-sm font-medium text-foreground transition-colors hover:border-accent/30"
+                    >
+                      <Mail className="h-4 w-4 text-accent" />
+                      {siteConfig.email}
+                    </a>
+                    <a
+                      href={`tel:${siteConfig.phoneHref}`}
+                      className="touch-target inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-border bg-surface/60 px-6 text-sm font-medium text-foreground transition-colors hover:border-accent/30"
+                    >
+                      <Phone className="h-4 w-4 text-accent" />
+                      {siteConfig.phone}
+                    </a>
+                    <Link
+                      href="#contact-form"
+                      className="touch-target inline-flex min-h-[48px] items-center justify-center rounded-full bg-gradient-to-r from-accent-dark to-accent px-6 text-sm font-semibold text-background"
+                    >
+                      Go to contact form
+                    </Link>
+                  </div>
+                ) : null}
               </div>
             )}
           </div>

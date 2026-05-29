@@ -1,17 +1,18 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
 import { Mail, Phone, MapPin, User } from "lucide-react";
 import { AnimatedSection } from "@/components/ui";
 import { ContactLeadForm } from "@/components/shared/ContactLeadForm";
 import { CalendlySection } from "@/components/shared/CalendlySection";
 import { PageHero } from "@/components/shared/PageHero";
+import { createPageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/data";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Contact",
   description:
-    "Get in touch with Bluetech Agency. Book a free strategy call and start building your growth system today.",
-};
+    "Contact Bluetech Agency in California. Request a strategy call, growth audit, or project quote — we respond within one business day.",
+  path: "/contact",
+});
 
 function FormSkeleton() {
   return (
@@ -102,7 +103,7 @@ export default function ContactPage() {
 
             <AnimatedSection delay={0.1} className="lg:col-span-3">
               <Suspense fallback={<FormSkeleton />}>
-                <div className="glass-panel gradient-border rounded-2xl">
+                <div id="contact-form" className="glass-panel gradient-border scroll-mt-28 rounded-2xl">
                   <ContactLeadForm />
                 </div>
               </Suspense>

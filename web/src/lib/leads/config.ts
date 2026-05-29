@@ -1,3 +1,5 @@
+import { getCalendlyUrl } from "@/lib/site";
+
 /**
  * Lead & conversion environment configuration.
  * Set these in Vercel / .env.local — see .env.example
@@ -27,11 +29,8 @@ export const leadConfig = {
   /** Analytics / lead tracking */
   gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "",
 
-  /** Calendly */
-  calendlyEmbedUrl:
-    process.env.NEXT_PUBLIC_CALENDLY_EMBED_URL ??
-    process.env.NEXT_PUBLIC_CALENDLY_URL ??
-    "",
+  /** Calendly — only when NEXT_PUBLIC_CALENDLY_EMBED_URL is set */
+  calendlyEmbedUrl: getCalendlyUrl() ?? "",
 } as const;
 
 export const publicLeadConfig = {

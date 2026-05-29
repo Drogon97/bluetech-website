@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/metadata";
+import { portfolioItems } from "@/lib/data";
 import { AnimatedSection } from "@/components/ui";
 import { PageHero } from "@/components/shared/PageHero";
-import { portfolioItems } from "@/lib/data";
 import { CTABand } from "@/components/conversion/CTABand";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Portfolio",
   description:
     "Project types and capabilities from Bluetech Agency — websites, lead generation, social media, e-commerce, booking funnels, and AI automation.",
-};
+  path: "/portfolio",
+});
 
 export default function PortfolioPage() {
   return (
@@ -20,7 +21,7 @@ export default function PortfolioPage() {
             The work we <span className="gradient-text">deliver</span>
           </>
         }
-        description="Representative project categories — not fabricated client names. Every engagement is scoped for your business."
+        description="Representative project categories across websites, lead generation, social media, e-commerce, booking funnels, and AI automation."
       />
 
       <section className="pb-28 md:pb-40">

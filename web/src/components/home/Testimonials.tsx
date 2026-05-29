@@ -13,7 +13,7 @@ export function Testimonials() {
           <SectionHeading
             eyebrow="Outcomes"
             title="What we build toward"
-            description="Real testimonials coming soon. These are the standards we hold every project to."
+            description="The outcomes and standards we design every engagement toward."
             align="left"
             className="max-w-2xl"
           />

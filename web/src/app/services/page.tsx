@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import {
   Globe,
@@ -11,14 +10,16 @@ import {
 } from "lucide-react";
 import { AnimatedSection } from "@/components/ui";
 import { PageHero } from "@/components/shared/PageHero";
+import { createPageMetadata } from "@/lib/metadata";
 import { services } from "@/lib/data";
 import { CTABand } from "@/components/conversion/CTABand";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Services",
   description:
     "Full-stack digital growth services: website development, social media marketing, lead generation, AI automation, paid advertising, and branding.",
-};
+  path: "/services",
+});
 
 const iconMap = {
   Globe,

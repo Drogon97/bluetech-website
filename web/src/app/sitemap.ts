@@ -1,16 +1,10 @@
 import type { MetadataRoute } from "next";
-import { siteConfig, services } from "@/lib/data";
+import { getSiteUrl } from "@/lib/site";
+import { services } from "@/lib/data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = siteConfig.url;
-  const staticPages = [
-    "",
-    "/services",
-    "/portfolio",
-    "/about",
-    "/contact",
-  ];
-
+  const base = getSiteUrl();
+  const staticPages = ["", "/services", "/portfolio", "/about", "/contact"];
   const servicePages = services.map((s) => `/services/${s.slug}`);
 
   return [...staticPages, ...servicePages].map((path) => ({

@@ -10,13 +10,11 @@ export const siteConfig = {
     "Not another template agency. Bluetech is for founders who want cinematic brands, sharp funnels, and AI-powered ops — without the corporate slow lane.",
   description:
     "Premium digital agency helping local businesses, service providers, creators, and growing brands scale through websites, marketing, lead generation, AI automation, and paid advertising.",
-  url: "https://bluetechagency.com",
   email: "smma.bluetech@gmail.com",
   founderEmail: "kaiskouni@gmail.com",
   phone: "(209) 318-6892",
   phoneHref: "+12093186892",
   location: "California, USA",
-  calendlyUrl: "https://calendly.com/bluetech-agency/strategy-call",
   audienceHeadline:
     "Built for local businesses, service providers, creators, and growing brands.",
   audienceDescription:
@@ -212,7 +210,7 @@ export const audienceExamples = [
   "Local Services",
 ];
 
-/** Anonymous proof blocks until real testimonials are added */
+/** Outcome standards we design toward on every project */
 export const proofBlocks = [
   {
     title: "Clearer branding",
@@ -236,7 +234,7 @@ export const proofBlocks = [
   },
 ];
 
-/** Project categories — no fabricated client or brand names */
+/** Project categories we deliver */
 export const portfolioItems = [
   {
     title: "Business Website Build",
@@ -285,28 +283,5 @@ export const portfolioItems = [
       "Chatbots, routing, and workflow automation that cut repetitive work and keep operations moving.",
     outcomes: ["Workflow automation", "Faster response", "Scalable ops"],
     gradient: "from-emerald-600/20 to-cyan-500/10",
-  },
-];
-
-export const processSteps = [
-  {
-    step: "01",
-    title: "Discovery",
-    description: "We audit your business, competitors, and goals to build a strategy that actually fits.",
-  },
-  {
-    step: "02",
-    title: "Build",
-    description: "Design, development, and campaign creation — executed with precision and speed.",
-  },
-  {
-    step: "03",
-    title: "Launch",
-    description: "Go live with tracking, automation, and systems wired for measurable growth.",
-  },
-  {
-    step: "04",
-    title: "Scale",
-    description: "Optimize, automate, and expand what's working. Real results, compounding over time.",
   },
 ];

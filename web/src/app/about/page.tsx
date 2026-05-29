@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import { Zap, Target, Lightbulb, Mail } from "lucide-react";
 import { AnimatedSection, SectionHeading } from "@/components/ui";
 import { PageHero } from "@/components/shared/PageHero";
 import { StatementSection } from "@/components/visual/StatementSection";
+import { createPageMetadata } from "@/lib/metadata";
 import { siteConfig, valuePoints } from "@/lib/data";
 import { CTABand } from "@/components/conversion/CTABand";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "About",
-  description: `Meet ${siteConfig.founder.name}, founder of Bluetech Agency — building modern businesses and automation systems.`,
-};
+  description: `Meet ${siteConfig.founder.name}, founder of Bluetech Agency — building modern businesses and automation systems in California.`,
+  path: "/about",
+});
 
 const values = [
   {

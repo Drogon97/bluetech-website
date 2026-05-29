@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/data";
+import { getSiteUrl } from "@/lib/site";
 
 export function JsonLd() {
   const schema = {
@@ -6,7 +7,7 @@ export function JsonLd() {
     "@type": "ProfessionalService",
     name: siteConfig.name,
     description: siteConfig.description,
-    url: siteConfig.url,
+    url: getSiteUrl(),
     email: siteConfig.email,
     telephone: siteConfig.phone,
     areaServed: siteConfig.location,
@@ -15,7 +16,6 @@ export function JsonLd() {
       name: siteConfig.founder.name,
       jobTitle: siteConfig.founder.title,
     },
-    sameAs: [],
   };
 
   return (
