@@ -1,0 +1,299 @@
+@import "tailwindcss";
+
+:root {
+  --background: #030712;
+  --foreground: #f0f4ff;
+  --muted: #7a849e;
+  --accent: #00d2ff;
+  --accent-dark: #0066ff;
+  --accent-violet: #6366f1;
+  --surface: #080f1f;
+  --surface-light: #0d1628;
+  --surface-elevated: #111c32;
+  --border: rgba(0, 210, 255, 0.1);
+  --border-strong: rgba(0, 210, 255, 0.22);
+  --glow: rgba(0, 210, 255, 0.35);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-violet: var(--accent-violet);
+  --color-surface: var(--surface);
+  --color-surface-light: var(--surface-light);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-syne);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(0, 210, 255, 0.35);
+  color: #fff;
+}
+
+/* ——— Typography ——— */
+.gradient-text {
+  background: linear-gradient(
+    120deg,
+    #ffffff 0%,
+    #00d2ff 35%,
+    #0066ff 65%,
+    #00d2ff 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer-text 8s ease-in-out infinite;
+}
+
+.text-outline {
+  -webkit-text-stroke: 1px rgba(0, 210, 255, 0.25);
+  -webkit-text-fill-color: transparent;
+}
+
+.display-huge {
+  font-family: var(--font-syne), sans-serif;
+  font-size: clamp(3rem, 12vw, 8rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+
+.display-xl {
+  font-family: var(--font-syne), sans-serif;
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ——— Surfaces ——— */
+.gradient-border {
+  position: relative;
+  background: var(--surface);
+  border-radius: 1rem;
+}
+
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 210, 255, 0.45),
+    rgba(99, 102, 241, 0.2),
+    transparent 60%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.glass-panel {
+  background: rgba(8, 15, 31, 0.65);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+}
+
+.section-elevated {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--background) 100%);
+}
+
+.section-cinematic {
+  position: relative;
+  isolation: isolate;
+}
+
+/* ——— Atmosphere ——— */
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+.mesh-hero {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 20%, rgba(0, 102, 255, 0.18), transparent 50%),
+    radial-gradient(ellipse 60% 50% at 80% 30%, rgba(0, 210, 255, 0.12), transparent 45%),
+    radial-gradient(ellipse 50% 40% at 50% 90%, rgba(99, 102, 241, 0.1), transparent 50%),
+    var(--background);
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 210, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 210, 255, 0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 20%, transparent 75%);
+}
+
+.scanlines {
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+}
+
+.film-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.nav-link {
+  position: relative;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  transition: color 0.3s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+  transition: width 0.35s cubic-bezier(0.21, 0.47, 0.32, 0.98);
+}
+
+.nav-link:hover {
+  color: var(--foreground);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ——— Motion ——— */
+@keyframes shimmer-text {
+  0%,
+  100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+/* ——— Mobile & conversion UX ——— */
+.touch-target {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+.section-py {
+  padding-top: clamp(4rem, 10vw, 7rem);
+  padding-bottom: clamp(4rem, 10vw, 7rem);
+}
+
+@media (max-width: 640px) {
+  .display-huge {
+    font-size: clamp(2.5rem, 11vw, 4rem);
+  }
+
+  .display-xl {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float,
+  .animate-marquee,
+  .animate-pulse-glow,
+  .gradient-text {
+    animation: none;
+  }
+}
